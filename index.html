@@ -765,4 +765,123 @@
     }
     escribir();
 
-    const lienzo = document.get
+    const lienzo = document.getElementById('particulas');
+    const ctx = lienzo.getContext('2d');
+    let puntos = [];
+    const mouse = { x: null, y: null };
+
+    function ajustar() {
+      lienzo.width = window.innerWidth;
+      lienzo.height = window.innerHeight;
+    }
+    ajustar();
+    window.addEventListener('resize', ajustar);
+
+    window.addEventListener('mousemove', (e) => {
+      mouse.x = e.clientX;
+      mouse.y = e.clientY;
+    });
+
+    for (let i = 0; i < 80; i++) {
+      puntos.push({
+        x: Math.random() * window.innerWidth,
+        y: Math.random() * window.innerHeight,
+        vx: (Math.random() - 0.5) * 0.6,
+        vy: (Math.random() - 0.5) * 0.6
+      });
+    }
+
+    function animar() {
+      ctx.clearRect(0, 0, lienzo.width, lienzo.height);
+
+      puntos.forEach((p) => {
+        p.x += p.vx;
+        p.y += p.vy;
+
+        if (p.x < 0 || p.x > lienzo.width) p.vx *= -1;
+        if (p.y < 0 || p.y > lienzo.height) p.vy *= -1;
+
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, 2, 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(56, 189, 248, 0.8)';
+        ctx.fill();
+
+        if (mouse.x !== null) {
+          const dx = p.x - mouse.x;
+          const dy = p.y - mouse.y;
+          const dist = Math.sqrt(dx * dx + dy * dy);
+          if (dist < 150) {
+            ctx.beginPath();
+            ctx.moveTo(p.x, p.y);
+            ctx.lineTo(mouse.x, mouse.y);
+            ctx.strokeStyle = 'rgba(56, 189, 248, ' + (1 - dist / 150) * 0.5 + ')';
+            ctx.stroke();
+          }
+        }
+      });
+
+      requestAnimationFrame(animar);
+    }
+    animar();
+
+    // Menú de tres puntitos
+    const menuBtn = document.getElementById('menuBtn');
+    const menuLista = document.querySelector('nav ul');
+
+    menuBtn.addEventListener('click', () => {
+      menuLista.classList.toggle('abierto');
+    });
+
+    menuLista.querySelectorAll('a').forEach((enlace) => {
+      enlace.addEventListener('click', () => {
+        menuLista.classList.remove('abierto');
+      });
+    });
+
+    // Ventanas emergentes
+    const tarjetaClips = document.getElementById('tarjetaClips');
+    const modalClips = document.getElementById('modalClips');
+    const modalClipsCerrar = document.getElementById('modalClipsCerrar');
+    const tarjetaMc = document.getElementById('tarjetaMc');
+    const modalGaleria = document.getElementById('modalGaleria');
+    const modalCerrar = document.getElementById('modalCerrar');
+
+    function abrirModal(modal) {
+      modal.classList.add('activo');
+      document.body.classList.add('sin-scroll');
+    }
+
+    function cerrarModal(modal) {
+      modal.classList.remove('activo');
+      document.body.classList.remove('sin-scroll');
+    }
+
+    tarjetaClips.addEventListener('click', () => abrirModal(modalClips));
+    modalClipsCerrar.addEventListener('click', () => cerrarModal(modalClips));
+    modalClips.addEventListener('click', (e) => {
+      if (e.target === modalClips) cerrarModal(modalClips);
+    });
+
+    tarjetaMc.addEventListener('click', () => abrirModal(modalGaleria));
+    modalCerrar.addEventListener('click', () => cerrarModal(modalGaleria));
+    modalGaleria.addEventListener('click', (e) => {
+      if (e.target === modalGaleria) cerrarModal(modalGaleria);
+    });
+
+    // Visor de fotos ampliadas
+    const visor = document.getElementById('visor');
+    const visorImg = visor.querySelector('img');
+
+    document.querySelectorAll('.galeria img').forEach((foto) => {
+      foto.addEventListener('click', () => {
+        visorImg.src = foto.src;
+        visor.classList.add('activo');
+      });
+    });
+
+    visor.addEventListener('click', () => {
+      visor.classList.remove('activo');
+    });
+  </script>
+</body>
+</html>
