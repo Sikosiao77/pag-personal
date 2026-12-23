@@ -386,6 +386,66 @@
       border-color: #38bdf8;
     }
 
+        /* Tarjeta de Minecraft clickeable */
+    .proyecto-unico .tarjeta {
+      cursor: pointer;
+    }
+
+    .ver-galeria {
+      margin-top: 18px;
+      color: #53fc18;
+      font-weight: bold;
+    }
+
+    /* Ventana de galería */
+    .modal-galeria {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.88);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 150;
+      padding: 20px;
+    }
+
+    .modal-galeria.activo {
+      display: flex;
+    }
+
+    .modal-caja {
+      position: relative;
+      background: #1e293b;
+      border-radius: 18px;
+      padding: 40px 30px 30px;
+      width: 100%;
+      max-width: 1000px;
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+
+    .modal-caja h3 {
+      text-align: center;
+      color: #38bdf8;
+      font-size: 1.6rem;
+      margin-bottom: 25px;
+    }
+
+    .modal-cerrar {
+      position: absolute;
+      top: 12px;
+      right: 18px;
+      background: none;
+      border: none;
+      color: #e2e8f0;
+      font-size: 2rem;
+    }
+
+    .modal-vacio {
+      text-align: center;
+      color: #94a3b8;
+    }
+    
     .visor {
       position: fixed;
       inset: 0;
@@ -594,12 +654,20 @@
           <span class="etiqueta">Fabric</span>
           <span class="etiqueta">Java</span>
         </div>
+          <p class="ver-galeria"><i class="fa-solid fa-images"></i> Toca para ver mis mods y texturas</p>
       </div>
     </div>
-        <h3 class="galeria-titulo oculto">Galería de mods y texturas</h3>
-    <div class="galeria">
-      <!-- Cuando tengas fotos, agrega una línea así por cada una: -->
-      <!-- <img src="mod1.png" alt="Cofre blindado" class="oculto"> -->
+    </div>
+        <div class="modal-galeria" id="modalGaleria">
+      <div class="modal-caja">
+        <button class="modal-cerrar" id="modalCerrar" aria-label="Cerrar">&times;</button>
+        <h3>Galería de mods y texturas</h3>
+        <div class="galeria">
+          <!-- Cuando tengas fotos, agrega una línea así por cada una: -->
+          <!-- <img src="mod1.png" alt="Cofre blindado"> -->
+        </div>
+        <p class="modal-vacio">Pronto subiré capturas de mis mods y texturas.</p>
+      </div>
     </div>
   </section>
 
@@ -727,6 +795,24 @@
   <div class="visor" id="visor"><img src="" alt="Foto ampliada"></div>
 
   <script>
+    const tarjetaMc = document.querySelector('.proyecto-unico .tarjeta');
+    const modalGaleria = document.getElementById('modalGaleria');
+    const modalCerrar = document.getElementById('modalCerrar');
+
+    tarjetaMc.addEventListener('click', () => {
+      modalGaleria.classList.add('activo');
+    });
+
+    modalCerrar.addEventListener('click', () => {
+      modalGaleria.classList.remove('activo');
+    });
+
+    modalGaleria.addEventListener('click', (e) => {
+      if (e.target === modalGaleria) {
+        modalGaleria.classList.remove('activo');
+      }
+    });
+    
     const visor = document.getElementById('visor');
     const visorImg = visor.querySelector('img');
 
