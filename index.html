@@ -135,6 +135,43 @@
     }
 
     /* Iconos redondos */
+    .btn-kick {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      padding: 16px 38px;
+      margin-bottom: 30px;
+      background: #53fc18;
+      color: #0b0e0f;
+      font-weight: 900;
+      font-size: 1.3rem;
+      border-radius: 40px;
+      text-decoration: none;
+      transition: transform 0.4s var(--suave), box-shadow 0.4s var(--suave);
+    }
+
+    .btn-kick:hover {
+      transform: translateY(-5px) scale(1.04);
+      box-shadow: 0 12px 30px rgba(83, 252, 24, 0.5);
+    }
+
+    .btn-kick:active {
+      transform: translateY(-1px) scale(0.97);
+    }
+
+    .punto-rojo {
+      width: 14px;
+      height: 14px;
+      background: #ef4444;
+      border-radius: 50%;
+      animation: latido 1.4s infinite;
+    }
+
+    @keyframes latido {
+      0% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.8); }
+      70% { box-shadow: 0 0 0 12px rgba(239, 68, 68, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0); }
+    }
     .iconos {
       display: flex;
       gap: 20px;
@@ -261,7 +298,30 @@
       margin-bottom: 10px;
       color: #f8fafc;
     }
+       
+      /* Horario de streams */
+    .horario {
+      max-width: 700px;
+      margin: 0 auto;
+      text-align: center;
+    }
 
+    .horario .tarjeta {
+      padding: 40px;
+    }
+
+    .horario .reloj {
+      font-size: 3rem;
+      color: #38bdf8;
+      margin-bottom: 15px;
+    }
+
+    .horario .horas {
+      font-size: 1.6rem;
+      font-weight: bold;
+      color: #53fc18;
+      margin: 10px 0;
+    }
     /* Proyecto de Minecraft */
     .proyecto-unico {
       max-width: 700px;
@@ -296,6 +356,57 @@
       color: #38bdf8;
     }
 
+        /* Galería de mods y texturas */
+    .galeria-titulo {
+      text-align: center;
+      margin: 60px 0 25px;
+      color: #f8fafc;
+      font-size: 1.5rem;
+    }
+
+    .galeria {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    .galeria img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      border-radius: 14px;
+      border: 2px solid #1e293b;
+      transition: transform 0.4s var(--suave), border-color 0.4s var(--suave);
+    }
+
+    .galeria img:hover {
+      transform: scale(1.04);
+      border-color: #38bdf8;
+    }
+
+    .visor {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.9);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 200;
+      padding: 20px;
+    }
+
+    .visor.activo {
+      display: flex;
+    }
+
+    .visor img {
+      max-width: 95%;
+      max-height: 90%;
+      border-radius: 12px;
+    }
+    
     .contacto {
       text-align: center;
       background: rgba(17, 28, 51, 0.85);
@@ -409,6 +520,7 @@
     <ul>
       <li><a href="#inicio">Inicio</a></li>
       <li><a href="#sobre-mi">Sobre mí</a></li>
+      <li><a href="#horario">Streams</a></li>
       <li><a href="#proyectos">Proyectos</a></li>
       <li><a href="#contacto">Contacto</a></li>
     </ul>
@@ -435,6 +547,9 @@
       <a href="https://www.instagram.com/1908.000" target="_blank" class="icono icono-instagram animate__animated animate__zoomIn" title="Instagram">
         <i class="fa-brands fa-instagram"></i>
       </a>
+      <a href="https://kick.com/sikosiao77" target="_blank" class="btn-kick animate__animated animate__pulse">
+        <span class="punto-rojo"></span> Mírame en vivo en Kick
+      </a>
     </div>
   </header>
 
@@ -455,7 +570,17 @@
       </div>
     </div>
   </section>
-
+  <section id="horario">
+    <h2 class="oculto">Mis streams</h2>
+    <div class="horario">
+      <div class="tarjeta oculto">
+        <div class="reloj"><i class="fa-solid fa-clock"></i></div>
+        <h3>Lunes a viernes</h3>
+        <p class="horas">11:00 p.m. a 1:00 a.m.</p>
+        <p>Hora de Chile. Pásate, saluda en el chat y quédate un rato.</p>
+      </div>
+    </div>
+  </section>
   <section id="proyectos">
     <h2 class="oculto">Mi proyecto</h2>
     <div class="proyecto-unico">
@@ -470,6 +595,11 @@
           <span class="etiqueta">Java</span>
         </div>
       </div>
+    </div>
+        <h3 class="galeria-titulo oculto">Galería de mods y texturas</h3>
+    <div class="galeria">
+      <!-- Cuando tengas fotos, agrega una línea así por cada una: -->
+      <!-- <img src="mod1.png" alt="Cofre blindado" class="oculto"> -->
     </div>
   </section>
 
@@ -594,6 +724,22 @@
       });
     });
   </script>
+  <div class="visor" id="visor"><img src="" alt="Foto ampliada"></div>
 
+  <script>
+    const visor = document.getElementById('visor');
+    const visorImg = visor.querySelector('img');
+
+    document.querySelectorAll('.galeria img').forEach((foto) => {
+      foto.addEventListener('click', () => {
+        visorImg.src = foto.src;
+        visor.classList.add('activo');
+      });
+    });
+
+    visor.addEventListener('click', () => {
+      visor.classList.remove('activo');
+    });
+  </script>
 </body>
 </html>
