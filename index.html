@@ -598,3 +598,171 @@
     }
   </style>
 </head>
+<body>
+
+  <canvas id="particulas"></canvas>
+
+  <nav>
+    <div class="logo">Sikosiao77</div>
+    <button class="menu-btn" id="menuBtn" aria-label="Abrir menú">⋮</button>
+    <ul>
+      <li><a href="#inicio">Inicio</a></li>
+      <li><a href="#sobre-mi">Sobre mí</a></li>
+      <li><a href="#horario">Streams</a></li>
+      <li><a href="#proyectos">Proyectos</a></li>
+      <li><a href="#contacto">Contacto</a></li>
+    </ul>
+  </nav>
+
+  <header class="inicio" id="inicio">
+    <h1 class="animate__animated animate__fadeInDown">Hola, soy <span>Sikosiao</span></h1>
+    <div class="escritura" id="escritura"></div>
+    <p class="animate__animated animate__fadeInUp">
+      Estudiante de Ingeniería en Conectividad y Redes, apasionado por el streaming y programacion.
+    </p>
+
+    <a href="https://kick.com/sikosiao77" target="_blank" class="btn-kick animate__animated animate__pulse">
+      <span class="punto-rojo"></span> Mírame en vivo en Kick
+    </a>
+
+    <div class="iconos">
+      <a href="#sobre-mi" class="icono icono-avatar animate__animated animate__zoomIn" title="Conóceme">
+        <i class="fa-solid fa-user"></i>
+      </a>
+      <a href="https://kick.com/sikosiao77" target="_blank" class="icono icono-kick animate__animated animate__zoomIn" title="Kick">K</a>
+      <a href="https://discord.gg/8zaPyGmBMX" target="_blank" class="icono icono-discord animate__animated animate__zoomIn" title="Discord">
+        <i class="fa-brands fa-discord"></i>
+      </a>
+      <a href="https://www.tiktok.com/@111111.sj" target="_blank" class="icono icono-tiktok animate__animated animate__zoomIn" title="TikTok">
+        <i class="fa-brands fa-tiktok"></i>
+      </a>
+      <a href="https://www.instagram.com/1908.000" target="_blank" class="icono icono-instagram animate__animated animate__zoomIn" title="Instagram">
+        <i class="fa-brands fa-instagram"></i>
+      </a>
+    </div>
+  </header>
+
+  <section id="sobre-mi">
+    <h2 class="oculto">Sobre mí</h2>
+    <div class="tarjetas">
+      <div class="tarjeta oculto">
+        <h3>Estudios</h3>
+        <p>Estudio Ingeniería en Conectividad y Redes tambien Programacion por mi cuenta. </p>
+      </div>
+      <div class="tarjeta oculto">
+        <h3>Programación</h3>
+        <p>Trabajo con Python y VS Code, creando mis propios proyectos. </p>
+      </div>
+      <div class="tarjeta oculto">
+        <h3>Intereses</h3>
+        <p>Videojuegos de cualquier categoria, Programacion y Musica. </p>
+      </div>
+    </div>
+  </section>
+
+  <section id="horario">
+    <h2 class="oculto">Mis streams</h2>
+    <div class="horario">
+      <div class="tarjeta oculto" id="tarjetaClips">
+        <div class="reloj"><i class="fa-solid fa-clock"></i></div>
+        <h3>Lunes a viernes</h3>
+        <p class="horas">11:00 p.m. a 1:00 a.m.</p>
+        <p>Hora de Chile. Pásate, saluda en el chat y quédate un rato.</p>
+        <p class="ver-clips"><i class="fa-solid fa-film"></i> Toca para ver mis clips en directo</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="proyectos">
+    <h2 class="oculto">Mi proyecto</h2>
+    <div class="proyecto-unico">
+      <div class="tarjeta oculto" id="tarjetaMc">
+        <div class="cubo"><i class="fa-solid fa-cube"></i></div>
+        <h3>Creación de mods para Minecraft</h3>
+        <p>Sé crear mods para Minecraft y también texturas personalizadas, como un cofre blindado con contraseña hecho con Fabric.</p>
+        <div class="etiquetas">
+          <span class="etiqueta">Mods</span>
+          <span class="etiqueta">Texturas</span>
+          <span class="etiqueta">Fabric</span>
+          <span class="etiqueta">Java</span>
+        </div>
+        <p class="ver-galeria"><i class="fa-solid fa-images"></i> Toca para ver mis mods y texturas</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="contacto" id="contacto">
+    <h2 class="oculto">Contacto</h2>
+    <p class="oculto">¿Alguna Pregunta? Escríbeme.</p>
+    <a href="https://mail.google.com/mail/?view=cm&to=bn86531@gmail.com" target="_blank" class="btn oculto">Enviar correo</a>
+  </section>
+
+  <footer>
+    © 2027 Sikosiao. Todos los derechos reservados.
+  </footer>
+
+  <!-- Ventanas emergentes, sueltas fuera de las secciones -->
+  <div class="modal-galeria" id="modalClips">
+    <div class="modal-caja">
+      <button class="modal-cerrar" id="modalClipsCerrar" aria-label="Cerrar">&times;</button>
+      <h3>Clips en directo</h3>
+      <a href="https://kick.com/sikosiao77/clips/clip_01KTTNC3A6K2QDH43N3K4K30K2" target="_blank" class="clip-tarjeta">
+        <i class="fa-solid fa-circle-play"></i>
+        <p>Toca para ver mi clip en Kick</p>
+      </a>
+    </div>
+  </div>
+
+  <div class="modal-galeria" id="modalGaleria">
+    <div class="modal-caja">
+      <button class="modal-cerrar" id="modalCerrar" aria-label="Cerrar">&times;</button>
+      <h3>Galería de mods y texturas</h3>
+      <div class="galeria">
+        <!-- Cuando tengas fotos, agrega una línea así por cada una: -->
+        <!-- <img src="mod1.png" alt="Cofre blindado"> -->
+      </div>
+      <p class="modal-vacio">Pronto subiré capturas de mis mods y texturas.</p>
+    </div>
+  </div>
+
+  <div class="visor" id="visor"><img src="" alt="Foto ampliada"></div>
+
+  <script>
+    const elementos = document.querySelectorAll('.oculto');
+
+    const observador = new IntersectionObserver((entradas) => {
+      entradas.forEach((entrada) => {
+        if (entrada.isIntersecting) {
+          entrada.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.2 });
+
+    elementos.forEach((el) => observador.observe(el));
+
+    const frases = ['Estudiante de Redes', 'Programador', 'Streamer'];
+    const destino = document.getElementById('escritura');
+    let f = 0, c = 0, borrando = false;
+
+    function escribir() {
+      const frase = frases[f];
+      destino.textContent = frase.substring(0, c);
+
+      if (!borrando && c < frase.length) {
+        c++;
+        setTimeout(escribir, 100);
+      } else if (!borrando) {
+        borrando = true;
+        setTimeout(escribir, 1500);
+      } else if (c > 0) {
+        c--;
+        setTimeout(escribir, 50);
+      } else {
+        borrando = false;
+        f = (f + 1) % frases.length;
+        setTimeout(escribir, 400);
+      }
+    }
+    escribir();
+
+    const lienzo = document.get
